@@ -1387,6 +1387,7 @@
 				"dueDateReminder": "Przypomnienie o terminie",
 				"taskAssigneeChanged": "Zmieniono osobę przypisaną",
 				"taskCommentCreated": "Nowy komentarz",
+				"taskCommentUpdated": "Komentarz edytowany",
 				"taskCreated": "Utworzono zadanie",
 				"taskDeleted": "Zadanie usunięto",
 				"taskDescriptionChanged": "Zmieniono opis",

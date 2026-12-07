@@ -1161,6 +1161,7 @@
 				"taskTitleChanged": "Название изменено",
 				"taskDescriptionChanged": "Описание изменено",
 				"taskCommentCreated": "Новый комментарий",
+				"taskCommentUpdated": "Комментарий изменён",
 				"taskDeleted": "Задача удалена",
 				"taskMoved": "Задача перемещена",
 				"taskDueDateChanged": "Изменен срок выполнения",

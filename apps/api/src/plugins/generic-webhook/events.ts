@@ -13,6 +13,7 @@ import type {
   PluginContext,
   TaskAssigneeChangedEvent,
   TaskCommentCreatedEvent,
+  TaskCommentUpdatedEvent,
   TaskCreatedEvent,
   TaskDeletedEvent,
   TaskDescriptionChangedEvent,
@@ -392,6 +393,28 @@ export async function handleTaskCommentCreated(
     event.projectId,
     event.userId,
     {
+      comment: event.comment,
+    },
+  );
+}
+
+export async function handleTaskCommentUpdated(
+  event: TaskCommentUpdatedEvent,
+  context: PluginContext,
+): Promise<void> {
+  const config = normalizeGenericWebhookConfig(
+    context.config as GenericWebhookConfig,
+  );
+  if (!isEnabled(config, "taskCommentUpdated")) return;
+
+  await sendEvent(
+    config,
+    "task.comment_updated",
+    event.taskId,
+    event.projectId,
+    event.userId,
+    {
+      commentId: event.commentId,
       comment: event.comment,
     },
   );

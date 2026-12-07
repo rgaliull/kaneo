@@ -100,7 +100,7 @@ describe("GenericWebhookIntegrationSettings", () => {
     mocks.deleteIntegration.mockReset().mockResolvedValue(undefined);
   });
 
-  it("lists all twelve events and shows reminder timing only when reminders are on", () => {
+  it("lists all thirteen events and shows reminder timing only when reminders are on", () => {
     render(<GenericWebhookIntegrationSettings projectId="project-1" />);
 
     expect(
@@ -109,7 +109,7 @@ describe("GenericWebhookIntegrationSettings", () => {
           name: "settings:genericWebhookIntegration.eventsTitle",
         }),
       ).getAllByRole("checkbox"),
-    ).toHaveLength(12);
+    ).toHaveLength(13);
     expect(
       screen.queryByLabelText(
         "settings:genericWebhookIntegration.reminderLeadTimeLabel",
@@ -141,6 +141,7 @@ describe("GenericWebhookIntegrationSettings", () => {
           dueDateReminderLeadTimeMinutes: 2880,
           events: expect.objectContaining({
             dueDateReminder: true,
+            taskCommentUpdated: false,
             taskDeleted: false,
             taskMoved: false,
             taskDueDateChanged: false,
@@ -157,6 +158,7 @@ describe("GenericWebhookIntegrationSettings", () => {
 
     setEndpoint("https://example.com/hooks/kaneo");
     for (const event of [
+      "taskCommentUpdated",
       "taskDeleted",
       "taskMoved",
       "taskDueDateChanged",
@@ -176,6 +178,7 @@ describe("GenericWebhookIntegrationSettings", () => {
         projectId: "project-1",
         data: expect.objectContaining({
           events: expect.objectContaining({
+            taskCommentUpdated: true,
             taskDeleted: true,
             taskMoved: true,
             taskDueDateChanged: true,

@@ -3,6 +3,7 @@ import { validateGenericWebhookConfig } from "./config";
 import {
   handleTaskAssigneeChanged,
   handleTaskCommentCreated,
+  handleTaskCommentUpdated,
   handleTaskCreated,
   handleTaskDeleted,
   handleTaskDescriptionChanged,
@@ -23,6 +24,7 @@ export const genericWebhookPlugin: IntegrationPlugin = {
   onTaskTitleChanged: handleTaskTitleChanged,
   onTaskDescriptionChanged: handleTaskDescriptionChanged,
   onTaskCommentCreated: handleTaskCommentCreated,
+  onTaskCommentUpdated: handleTaskCommentUpdated,
   onTaskDeleted: handleTaskDeleted,
   onTaskMoved: handleTaskMoved,
   onTaskDueDateChanged: handleTaskDueDateChanged,

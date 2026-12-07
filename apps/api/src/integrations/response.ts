@@ -13,6 +13,7 @@ export const integrationEventsSchema = z
 
 export const genericWebhookEventsSchema = integrationEventsSchema
   .extend({
+    taskCommentUpdated: z.boolean(),
     taskDeleted: z.boolean(),
     taskMoved: z.boolean(),
     taskDueDateChanged: z.boolean(),

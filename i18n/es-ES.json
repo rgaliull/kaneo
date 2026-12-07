@@ -995,6 +995,7 @@
 				"taskTitleChanged": "Cambio de título",
 				"taskDescriptionChanged": "Cambio de descripción",
 				"taskCommentCreated": "Nuevo comentario",
+				"taskCommentUpdated": "Comentario editado",
 				"taskDeleted": "Tarea eliminada",
 				"taskMoved": "Tarea movida",
 				"taskDueDateChanged": "Cambio de fecha de vencimiento",

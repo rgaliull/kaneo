@@ -2211,6 +2211,7 @@
 				"taskTitleChanged": "Title changed",
 				"taskDescriptionChanged": "Description changed",
 				"taskCommentCreated": "New comment",
+				"taskCommentUpdated": "Comment edited",
 				"taskDeleted": "Task deleted",
 				"taskMoved": "Task moved",
 				"taskDueDateChanged": "Due date changed",

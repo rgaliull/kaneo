@@ -1390,6 +1390,7 @@
 				"taskTitleChanged": "शीर्षक बदला",
 				"taskDescriptionChanged": "विवरण बदला",
 				"taskCommentCreated": "नई टिप्पणी",
+				"taskCommentUpdated": "टिप्पणी संपादित की गई",
 				"taskDeleted": "कार्य हटाया गया",
 				"taskMoved": "कार्य ले जाया गया",
 				"taskDueDateChanged": "नियत तारीख बदली",

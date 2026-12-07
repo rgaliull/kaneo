@@ -12,6 +12,7 @@ export const integrationEventToggles = z.object({
 });
 
 export const genericWebhookEventToggles = integrationEventToggles.extend({
+  taskCommentUpdated: z.boolean().optional(),
   taskDeleted: z.boolean().optional(),
   taskMoved: z.boolean().optional(),
   taskDueDateChanged: z.boolean().optional(),

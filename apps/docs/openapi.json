@@ -3737,6 +3737,9 @@
           {
             "type": "object",
             "properties": {
+              "taskCommentUpdated": {
+                "type": "boolean"
+              },
               "taskDeleted": {
                 "type": "boolean"
               },
@@ -3757,6 +3760,7 @@
               }
             },
             "required": [
+              "taskCommentUpdated",
               "taskDeleted",
               "taskMoved",
               "taskDueDateChanged",
@@ -20821,6 +20825,9 @@
                       "taskCommentCreated": {
                         "type": "boolean"
                       },
+                      "taskCommentUpdated": {
+                        "type": "boolean"
+                      },
                       "taskDeleted": {
                         "type": "boolean"
                       },
@@ -20967,6 +20974,9 @@
                         "type": "boolean"
                       },
                       "taskCommentCreated": {
+                        "type": "boolean"
+                      },
+                      "taskCommentUpdated": {
                         "type": "boolean"
                       },
                       "taskDeleted": {

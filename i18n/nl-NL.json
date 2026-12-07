@@ -990,6 +990,7 @@
 				"taskTitleChanged": "Titel gewijzigd",
 				"taskDescriptionChanged": "Beschrijving gewijzigd",
 				"taskCommentCreated": "Nieuwe reactie",
+				"taskCommentUpdated": "Opmerking bewerkt",
 				"taskDeleted": "Taak verwijderd",
 				"taskMoved": "Taak verplaatst",
 				"taskDueDateChanged": "Einddatum gewijzigd",
