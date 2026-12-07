@@ -1411,6 +1411,7 @@
 				"taskTitleChanged": "Başlıq dəyişdi",
 				"taskDescriptionChanged": "Təsvir dəyişdi",
 				"taskCommentCreated": "Yeni şərh",
+				"taskCommentUpdated": "Şərh redaktə edildi",
 				"taskDeleted": "Tapşırıq silindi",
 				"taskMoved": "Tapşırıq köçürüldü",
 				"taskDueDateChanged": "Son tarix dəyişdi",

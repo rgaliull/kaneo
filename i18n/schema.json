@@ -8775,6 +8775,9 @@
 								"taskCommentCreated": {
 									"type": "string"
 								},
+								"taskCommentUpdated": {
+									"type": "string"
+								},
 								"taskDeleted": {
 									"type": "string"
 								},
@@ -8801,6 +8804,7 @@
 								"taskTitleChanged",
 								"taskDescriptionChanged",
 								"taskCommentCreated",
+								"taskCommentUpdated",
 								"taskDeleted",
 								"taskMoved",
 								"taskDueDateChanged",

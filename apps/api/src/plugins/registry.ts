@@ -8,6 +8,7 @@ import type {
   PluginContext,
   TaskAssigneeChangedEvent,
   TaskCommentCreatedEvent,
+  TaskCommentUpdatedEvent,
   TaskCreatedEvent,
   TaskDeletedEvent,
   TaskDescriptionChangedEvent,
@@ -137,6 +138,22 @@ export function initializeEventSubscriptions(): void {
       projectId: data.projectId,
       userId: data.userId,
       comment: data.comment,
+    });
+  });
+
+  subscribeToEvent<{
+    id: string;
+    taskId: string;
+    userId: string;
+    content: string;
+    projectId: string;
+  }>("comment.updated", async (data) => {
+    await broadcastTaskCommentUpdated({
+      taskId: data.taskId,
+      projectId: data.projectId,
+      userId: data.userId,
+      commentId: data.id,
+      comment: data.content,
     });
   });
 
@@ -424,6 +441,25 @@ export async function broadcastTaskCommentCreated(
       await plugin.onTaskCommentCreated(event, context);
     } catch (error) {
       console.error(`Plugin ${plugin.type} error on comment.created:`, error);
+    }
+  }
+}
+
+export async function broadcastTaskCommentUpdated(
+  event: TaskCommentUpdatedEvent,
+): Promise<void> {
+  const integrations = await getActiveIntegrations(event.projectId);
+
+  for (const integration of integrations) {
+    const plugin = getPlugin(integration.type);
+    if (!plugin?.onTaskCommentUpdated) continue;
+
+    const context = createContext(integration);
+
+    try {
+      await plugin.onTaskCommentUpdated(event, context);
+    } catch (error) {
+      console.error(`Plugin ${plugin.type} error on comment.updated:`, error);
     }
   }
 }

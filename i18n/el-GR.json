@@ -1122,6 +1122,7 @@
 			"events": {
 				"taskAssigneeChanged": "Αλλαγή ανάθεσης",
 				"taskCommentCreated": "Νέο σχόλιο",
+				"taskCommentUpdated": "Το σχόλιο επεξεργάστηκε",
 				"taskCreated": "Δημιουργία εργασίας",
 				"taskDeleted": "Διαγραφή εργασίας",
 				"taskDescriptionChanged": "Αλλαγή περιγραφής",

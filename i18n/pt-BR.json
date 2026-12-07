@@ -1402,6 +1402,7 @@
 				"taskTitleChanged": "Título alterado",
 				"taskDescriptionChanged": "Descrição alterada",
 				"taskCommentCreated": "Novo comentário",
+				"taskCommentUpdated": "Comentário editado",
 				"taskDeleted": "Tarefa excluída",
 				"taskMoved": "Tarefa movida",
 				"taskDueDateChanged": "Data de vencimento alterada",

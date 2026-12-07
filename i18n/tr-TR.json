@@ -1146,6 +1146,7 @@
 				"taskTitleChanged": "Başlık değişti",
 				"taskDescriptionChanged": "Açıklama değişti",
 				"taskCommentCreated": "Yeni yorum",
+				"taskCommentUpdated": "Yorum düzenlendi",
 				"taskDeleted": "Talep silindi",
 				"taskMoved": "Talep taşındı",
 				"taskDueDateChanged": "Bitiş tarihi değişti",

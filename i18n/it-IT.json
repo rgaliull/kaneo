@@ -1402,6 +1402,7 @@
 				"taskTitleChanged": "Titolo cambiato",
 				"taskDescriptionChanged": "Descrizione cambiata",
 				"taskCommentCreated": "Nuovo commento",
+				"taskCommentUpdated": "Commento modificato",
 				"taskDeleted": "Attività eliminata",
 				"taskMoved": "Attività spostata",
 				"taskDueDateChanged": "Data scadenza cambiata",

@@ -1138,6 +1138,7 @@
 				"taskTitleChanged": "Judul diubah",
 				"taskDescriptionChanged": "Deskripsi diubah",
 				"taskCommentCreated": "Komentar baru",
+				"taskCommentUpdated": "Komentar diedit",
 				"taskDeleted": "Tugas dihapus",
 				"taskMoved": "Tugas dipindahkan",
 				"taskDueDateChanged": "Tenggat diubah",

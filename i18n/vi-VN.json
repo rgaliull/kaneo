@@ -1384,6 +1384,7 @@
 				"taskTitleChanged": "Tiêu đề đã thay đổi",
 				"taskDescriptionChanged": "Mô tả đã thay đổi",
 				"taskCommentCreated": "Bình luận mới",
+				"taskCommentUpdated": "Bình luận đã được chỉnh sửa",
 				"taskDeleted": "Xóa công việc",
 				"taskMoved": "Di chuyển công việc",
 				"taskDueDateChanged": "Thay đổi ngày đến hạn",

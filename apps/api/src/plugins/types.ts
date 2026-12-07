@@ -60,6 +60,14 @@ export type TaskCommentCreatedEvent = {
   comment: string;
 };
 
+export type TaskCommentUpdatedEvent = {
+  taskId: string;
+  projectId: string;
+  userId: string;
+  commentId: string;
+  comment: string;
+};
+
 export type TaskDeletedEvent = {
   taskId: string;
   projectId: string;
@@ -112,6 +120,7 @@ export type TaskEvent =
   | TaskTitleChangedEvent
   | TaskDescriptionChangedEvent
   | TaskCommentCreatedEvent
+  | TaskCommentUpdatedEvent
   | TaskDeletedEvent
   | TaskMovedEvent
   | TaskDueDateChangedEvent
@@ -157,6 +166,7 @@ export type IntegrationPlugin = {
   onTaskTitleChanged?: TaskEventHandler<TaskTitleChangedEvent>;
   onTaskDescriptionChanged?: TaskEventHandler<TaskDescriptionChangedEvent>;
   onTaskCommentCreated?: TaskEventHandler<TaskCommentCreatedEvent>;
+  onTaskCommentUpdated?: TaskEventHandler<TaskCommentUpdatedEvent>;
   onTaskDeleted?: TaskEventHandler<TaskDeletedEvent>;
   onTaskMoved?: TaskEventHandler<TaskMovedEvent>;
   onTaskDueDateChanged?: TaskEventHandler<TaskDueDateChangedEvent>;

@@ -1146,6 +1146,7 @@
 				"taskTitleChanged": "Променет наслов",
 				"taskDescriptionChanged": "Променет опис",
 				"taskCommentCreated": "Нов коментар",
+				"taskCommentUpdated": "Коментарот е изменет",
 				"taskDeleted": "Избришана задача",
 				"taskMoved": "Преместена задача",
 				"taskDueDateChanged": "Променет краен рок",

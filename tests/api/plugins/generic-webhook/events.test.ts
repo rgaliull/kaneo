@@ -8,6 +8,7 @@ import {
 } from "vite-plus/test";
 import { postToGenericWebhook } from "../../../../apps/api/src/plugins/generic-webhook/client";
 import {
+  handleTaskCommentUpdated,
   handleTaskDeleted,
   handleTaskUnassigned,
 } from "../../../../apps/api/src/plugins/generic-webhook/events";
@@ -57,6 +58,24 @@ const enabledContext = {
     events: { taskDeleted: true },
   },
 };
+
+const commentUpdatedEvent = {
+  taskId: "task-1",
+  projectId: "project-1",
+  userId: "user-1",
+  commentId: "comment-1",
+  comment: "Updated text",
+};
+
+// getTaskData joins project, workspace and column before filtering.
+function taskChain(rows: unknown[]) {
+  const chain = {
+    innerJoin: () => chain,
+    leftJoin: () => chain,
+    where: () => ({ limit: () => Promise.resolve(rows) }),
+  };
+  return { from: () => chain };
+}
 
 const deletedEvent = {
   taskId: "task-1",
@@ -150,5 +169,47 @@ describe("generic webhook event handlers", () => {
     await handleTaskDeleted(deletedEvent, enabledContext);
 
     expect(postToGenericWebhook).not.toHaveBeenCalled();
+  });
+
+  it("does not post task.comment_updated by default", async () => {
+    await handleTaskCommentUpdated(commentUpdatedEvent, context);
+
+    expect(postToGenericWebhook).not.toHaveBeenCalled();
+  });
+
+  it("posts task.comment_updated with the comment id and new text when enabled", async () => {
+    selectMock
+      .mockImplementationOnce(() =>
+        taskChain([
+          {
+            id: "task-1",
+            title: "Ship the release",
+            number: 7,
+            status: "in-progress",
+            priority: "high",
+            columnName: "In Progress",
+            projectId: "project-1",
+            projectName: "Roadmap",
+            workspaceId: "workspace-1",
+          },
+        ]),
+      )
+      .mockImplementationOnce(() =>
+        selectChain([{ id: "user-1", name: "Andrej" }]),
+      );
+
+    await handleTaskCommentUpdated(commentUpdatedEvent, {
+      ...context,
+      config: { ...context.config, events: { taskCommentUpdated: true } },
+    });
+
+    expect(postToGenericWebhook).toHaveBeenCalledTimes(1);
+    const [, payload] = vi.mocked(postToGenericWebhook).mock.calls[0] ?? [];
+    expect(payload).toMatchObject({
+      event: "task.comment_updated",
+      task: { id: "task-1" },
+      actor: { id: "user-1" },
+      data: { commentId: "comment-1", comment: "Updated text" },
+    });
   });
 });
