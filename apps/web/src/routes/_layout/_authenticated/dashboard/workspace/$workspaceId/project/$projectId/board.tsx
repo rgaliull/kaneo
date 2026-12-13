@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ProjectLayout from "@/components/common/project-layout";
 import KanbanBoard from "@/components/kanban-board";
+import { BoardNotifications } from "@/components/kanban-board/board-notifications";
+import { useBoardNotifications } from "@/components/kanban-board/use-board-notifications";
 import ListView from "@/components/list-view";
 import PageTitle from "@/components/page-title";
 import { BoardLoadError } from "@/components/project/board-load-error";
@@ -98,6 +100,10 @@ function RouteComponent() {
   const project: ProjectWithTasks | undefined =
     storedProject?.id === projectId ? storedProject : data;
   const viewMode = useUserPreferencesStore((state) => state.viewMode);
+  const unreadByTask = useBoardNotifications(
+    workspaceId,
+    project && viewMode === "board" ? taskId : undefined,
+  );
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const { sort, setSort } = useBoardSort(projectId);
   const { background } = useBackgroundStore();
@@ -224,22 +230,24 @@ function RouteComponent() {
         >
           {sortedProject ? (
             viewMode === "board" ? (
-              <KanbanBoard
-                key={projectId}
-                project={sortedProject}
-                completeProject={project}
-                projectTasks={projectTasks}
-                disableCollectionActions={boardFetching || boardError}
-                disableDragDrop={
-                  (boardFetching && !boardLoaded) ||
-                  boardError ||
-                  (sort.field !== "position" &&
-                    sort.field !== "number" &&
-                    sort.field !== "priority")
-                }
-                sortedByNumber={sort.field === "number"}
-                sortedByPriority={sort.field === "priority"}
-              />
+              <BoardNotifications value={unreadByTask}>
+                <KanbanBoard
+                  key={projectId}
+                  project={sortedProject}
+                  completeProject={project}
+                  projectTasks={projectTasks}
+                  disableCollectionActions={boardFetching || boardError}
+                  disableDragDrop={
+                    (boardFetching && !boardLoaded) ||
+                    boardError ||
+                    (sort.field !== "position" &&
+                      sort.field !== "number" &&
+                      sort.field !== "priority")
+                  }
+                  sortedByNumber={sort.field === "number"}
+                  sortedByPriority={sort.field === "priority"}
+                />
+              </BoardNotifications>
             ) : (
               <ListView
                 key={projectId}

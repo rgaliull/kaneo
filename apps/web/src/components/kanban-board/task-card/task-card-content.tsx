@@ -1,5 +1,5 @@
-import { Trash2Icon } from "lucide-react";
-import { memo, type TouchEvent, useMemo, useState } from "react";
+import { Bell, Trash2Icon } from "lucide-react";
+import { memo, type TouchEvent, useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TaskPullRequests } from "@/components/task/task-pull-requests";
 import { TaskRecurrenceBadge } from "@/components/task/task-recurrence-badge";
@@ -35,6 +35,7 @@ import useBulkSelectionStore from "@/store/bulk-selection";
 import useProjectStore from "@/store/project";
 import { useUserPreferencesStore } from "@/store/user-preferences";
 import type Task from "@/types/task";
+import { BoardNotifications } from "../board-notifications";
 import TaskCardContextMenuContent from "../task-card-context-menu/task-card-context-menu-content";
 import { useTaskCardClick } from "./use-task-card-click";
 import { useTouchDragMenu } from "./use-touch-drag-menu";
@@ -86,7 +87,9 @@ function TaskCardContent({
   const isTaskFocused = useBulkSelectionStore(
     (state) => state.focusedTaskId === task.id,
   );
-  const showIdRow = showTaskNumbers || showAssignees || isTaskSelected;
+  const unreadCount = useContext(BoardNotifications)?.get(task.id)?.length ?? 0;
+  const showIdRow =
+    showTaskNumbers || showAssignees || isTaskSelected || unreadCount > 0;
 
   const cardFields = useTaskCardFields(task.projectId, task.id);
 
@@ -167,6 +170,18 @@ function TaskCardContent({
                     </span>
                   )}
                 </div>
+                {unreadCount > 0 && (
+                  <span
+                    className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-foreground px-1.5 text-[11px] font-semibold text-background tabular-nums"
+                    title={t("notifications:newCount", { count: unreadCount })}
+                  >
+                    <Bell className="size-3" aria-hidden="true" />
+                    <span aria-hidden="true">{unreadCount}</span>
+                    <span className="sr-only">
+                      {t("notifications:newCount", { count: unreadCount })}
+                    </span>
+                  </span>
+                )}
                 {showAssignees && (
                   <AssigneeButton
                     task={task}

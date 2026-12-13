@@ -7,6 +7,7 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import type { CardField } from "@/components/custom-fields/card-fields";
 import type Task from "@/types/task";
 import TaskCard from "./task-card";
+import { BoardNotifications } from "./board-notifications";
 
 vi.mock("@tanstack/react-router", () => ({ useNavigate: () => vi.fn() }));
 vi.mock("react-i18next", () => ({
@@ -136,6 +137,20 @@ it("does not add a transform transition when sortable disables it", () => {
   const card = view.container.querySelector<HTMLElement>("[data-task-id]");
   expect(card).not.toBeNull();
   expect(card?.style.transition).toBe("");
+});
+
+it("shows the unread count only on the matching task card", () => {
+  render(
+    <BoardNotifications value={new Map([[task.id, ["event-1", "event-2"]]])}>
+      <TaskCard task={task} />
+      <TaskCard task={{ ...task, id: "other-task", title: "Other work" }} />
+    </BoardNotifications>,
+    { wrapper },
+  );
+  expect(screen.getByText("2").closest("[data-task-id]")).toHaveAttribute(
+    "data-task-id",
+    task.id,
+  );
 });
 
 it("starts a drag when the card body is held", async () => {

@@ -84,6 +84,9 @@ vi.mock("@/components/kanban-board", () => ({
     );
   },
 }));
+vi.mock("@/components/kanban-board/use-board-notifications", () => ({
+  useBoardNotifications: () => new Map(),
+}));
 vi.mock("@/components/list-view", () => ({ default: () => null }));
 vi.mock("@/components/page-title", () => ({ default: () => null }));
 vi.mock("@/components/shared/modals/create-task-modal", () => ({
